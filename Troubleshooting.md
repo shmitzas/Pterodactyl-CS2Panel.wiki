@@ -1,0 +1,70 @@
+# Troubleshooting
+
+The panel logs to `storage/logs/` in the panel directory, Wings to `journalctl -u wings`, and the queue worker to
+`journalctl -u pteroq`. A browser's developer tools show the status of a failing request. Stock Pterodactyl problems
+are covered by upstream's [Troubleshooting](https://docs.pterodactyl.io/v1/panel/troubleshooting).
+
+---
+
+## Upgrading
+
+| Problem | Cause | Solution |
+|---------|-------|----------|
+| "Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.2.0"" | PHP older than 8.2 runs the panel | [PHP](Upgrading#php) |
+| `500` on every page after an update | Part of the zip is missing, usually from `vendor/` or `bootstrap/cache/` | Extract the whole zip again |
+| Admin pages fail, and the log shows `filemtime(): stat failed` | `public/themes/pterodactyl/css/cs2-admin.css` is missing | Extract the whole zip again |
+| `Permission denied` under `storage/` or `bootstrap/cache/` | Files left owned by root after extracting | Run the `chown` from [Panel](Upgrading#panel) |
+| Consoles, uploads and backup downloads fail after upgrading Wings | Wings 1.12.2 or later under a panel older than 1.12.3 | Upgrade the panel — [Upgrading](Upgrading) |
+| The panel looks like stock Pterodactyl | `php artisan p:upgrade` downloaded upstream's panel over it | Extract the release zip again |
+
+---
+
+## Directory restrictions
+
+| Problem | Cause | Solution |
+|---------|-------|----------|
+| "You do not have permission to access this path." on **Files** | **Files** opens at `/`, outside the subuser's directories | Send them a direct link — [Opening Files](Directory-Restrictions#opening-files) |
+| A new subuser can open every directory | Rows typed while creating the subuser aren't saved in this build | Edit the subuser, add the rows again, save |
+| SFTP refuses a subuser, and **Activity** shows "Blocked SFTP access due to permissions" | They have directory restrictions | Expected |
+| "File uploads are not available to users with directory restrictions." | They have directory restrictions | Expected. Create files in the editor |
+| **Directory Restrictions** is read-only | Only the server owner and root admins can change it | Expected |
+
+---
+
+## Dashboard
+
+| Problem | Cause | Solution |
+|---------|-------|----------|
+| The server order or a group resets after a reload, with an error | This build has no save endpoint for dashboard preferences | No workaround in this build |
+| No **Power Actions** | You can manage fewer than two servers | Expected |
+| No **SwiftlyS2 Pre-release** | No server's egg has a `PRERELEASE` variable users may edit | Use [CS2-Ptero-Egg](https://github.com/shmitzas/CS2-Ptero-Egg), or make the variable editable in the egg |
+| `Failed on 1 of 4 servers: …` | Those servers refused: no permission, or the node is offline | The message names each server and its reason |
+| Pre-release switched, nothing changed | It applies on the next restart | Restart the servers |
+| Rows stop updating their usage on a large dashboard | Your account went past `APP_API_CLIENT_RATELIMIT` (default `256` a minute) | Raise it in `.env`, then `php artisan config:clear` — [Dashboard](Dashboard#refresh-and-rate-limit) |
+
+---
+
+## Server sidebar
+
+| Problem | Cause | Solution |
+|---------|-------|----------|
+| No CS2 shortcuts | The startup command lacks the word `cs2` or `csgo` | Expected on other games |
+| No CS2 shortcuts on a CS2 server | The user has no file permission | Grant one |
+| A shortcut opens an error | The directory doesn't exist, as before SwiftlyS2 is installed | Install SwiftlyS2, or browse with **Files** |
+
+---
+
+## Mounts
+
+| Problem | Cause | Solution |
+|---------|-------|----------|
+| **Mount on Install** or **Auto Mount** has no effect | The panel doesn't act on either setting | Attach the mount to each server: **Admin** → **Servers** → the server → **Mounts** |
+
+---
+
+## Theme
+
+| Problem | Cause | Solution |
+|---------|-------|----------|
+| A new background doesn't show | The browser cached the old one | Hard refresh |
+| The background went back to the default | A release zip replaced `public/cs2/background.webp` | Copy yours back after each update |
