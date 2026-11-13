@@ -36,6 +36,7 @@ Everything stock Pterodactyl 1.15.2 does, plus:
 | Guide | Description |
 |-------|-------------|
 | **[Features](Features)** | Everything the panel adds |
+| **[Showcase](Showcase)** | Screenshots of the panel |
 | **[Installation](Installation)** | Install and verify |
 | **[Upgrading](Upgrading)** | Panel and Wings, from stock or an earlier build |
 
