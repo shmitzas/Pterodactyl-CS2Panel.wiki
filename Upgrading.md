@@ -10,7 +10,7 @@ uploads and downloads, and backup downloads.
 | Starting from | Do |
 |---|---|
 | An earlier release of this panel | [Panel](#panel) |
-| This panel's 1.11.11 build | [PHP](#php), [Panel](#panel), then [Wings](#wings) |
+| This panel's 1.11.11 build | [PHP](#php), [Panel](#panel), then [Wings](#wings). Mounts set to **Auto Mount** start attaching to new servers — check **Admin** → **Mounts** first |
 | Stock Pterodactyl 1.15.2 | [Panel](#panel) |
 | Stock Pterodactyl 1.x, older than 1.15.2 | [PHP](#php), [Panel](#panel), then [Wings](#wings) on nodes older than 1.13 |
 | Another Pterodactyl fork | Read its version from `config/app.php` and start as stock. Columns its own migrations added stay in the database |
