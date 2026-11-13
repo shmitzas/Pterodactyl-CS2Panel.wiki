@@ -111,7 +111,7 @@ URL: upstream's `latest` link follows its newest release, whatever its version.
 | **Admin** → **Overview** | "You are running Pterodactyl Panel version 1.15.2" |
 | A server's console | Live output |
 | Upload a file, download a file, download a backup | Each works |
-| `wings version` on each node | `wings v1.13.5` |
+| `wings version` on each node | Reports `1.13.5` |
 | `systemctl status pteroq` | `active (running)` |
 
 ---
