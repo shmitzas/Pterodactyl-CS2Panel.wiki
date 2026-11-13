@@ -24,7 +24,6 @@ are covered by upstream's [Troubleshooting](https://docs.pterodactyl.io/v1/panel
 | Problem | Cause | Solution |
 |---------|-------|----------|
 | "You do not have permission to access this path." on **Files** | **Files** opens at `/`, outside the subuser's directories | Send them a direct link — [Opening Files](Directory-Restrictions#opening-files) |
-| A new subuser can open every directory | Rows typed while creating the subuser aren't saved in this build | Edit the subuser, add the rows again, save |
 | SFTP refuses a subuser, and **Activity** shows "Blocked SFTP access due to permissions" | They have directory restrictions | Expected |
 | "File uploads are not available to users with directory restrictions." | They have directory restrictions | Expected. Create files in the editor |
 | **Directory Restrictions** is read-only | Only the server owner and root admins can change it | Expected |
@@ -35,7 +34,6 @@ are covered by upstream's [Troubleshooting](https://docs.pterodactyl.io/v1/panel
 
 | Problem | Cause | Solution |
 |---------|-------|----------|
-| The server order or a group resets after a reload, with an error | This build has no save endpoint for dashboard preferences | No workaround in this build |
 | No **Power Actions** | You can manage fewer than two servers | Expected |
 | No **SwiftlyS2 Pre-release** | No server's egg has a `PRERELEASE` variable users may edit | Use [CS2-Ptero-Egg](https://github.com/shmitzas/CS2-Ptero-Egg), or make the variable editable in the egg |
 | `Failed on 1 of 4 servers: …` | Those servers refused: no permission, or the node is offline | The message names each server and its reason |
@@ -58,7 +56,9 @@ are covered by upstream's [Troubleshooting](https://docs.pterodactyl.io/v1/panel
 
 | Problem | Cause | Solution |
 |---------|-------|----------|
-| **Mount on Install** or **Auto Mount** has no effect | The panel doesn't act on either setting | Attach the mount to each server: **Admin** → **Servers** → the server → **Mounts** |
+| A new server didn't get an **Auto Mount** mount | The mount doesn't list the server's egg or node | List both on the mount's page — [Mounts](Mounts#auto-mount) |
+| An existing server didn't get it | **Auto Mount** applies to servers created afterwards | Attach it under **Admin** → **Servers** → the server → **Mounts** |
+| The mount is attached but missing in the container; Wings logs "skipping custom server mount, not in list of allowed mount points" | Its source isn't inside the node's `allowed_mounts` | Add the source to `allowed_mounts` in `/etc/pterodactyl/config.yml`, then restart Wings |
 
 ---
 
