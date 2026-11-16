@@ -45,7 +45,8 @@ subuser away from files they must not read or change.
 https://<panel>/server/<server id>/files#/game/csgo/addons/swiftlys2/plugins
 ```
 
-On CS2 servers the sidebar shortcuts open these directories in one click — [Server Sidebar](Server-Sidebar#cs2-shortcuts).
+On CS2 servers the sidebar shows them the shortcuts inside their directories —
+[Server Sidebar](Server-Sidebar#restricted-subusers).
 
 ---
 
@@ -63,6 +64,14 @@ A plugin developer who may change SwiftlyS2 plugins and their configs, and nothi
 | `/game/csgo/addons/swiftlys2/plugins/Ranks` | Opens |
 | `/game/csgo/addons/swiftlys2/configs/plugins/Ranks/config.jsonc` | Opens |
 | `/game/csgo/cfg/server.cfg` | `403` |
-| The **Plugins** and **Plugins Configs** shortcuts | Open |
-| The **CS2 Configs** and **SW2 Configs** shortcuts | `403` |
 | SFTP | Refused |
+
+Their sidebar shows **Plugin configs** and **Plugins** under **SwiftlyS2 files**, and hides **CS2 configs** and
+**Configs**.
+
+---
+
+## Client API
+
+`GET /api/client/servers/<server id>` lists the requesting user's directories in `meta.file_rules`: `[]` = not
+restricted.

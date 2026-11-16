@@ -2,12 +2,12 @@
 
 | Feature | What you get |
 |---------|--------------|
-| CS2 theme | A dark glass design on every client page and the admin area, with a swappable background — [Theme](Theme) |
-| CS2 file shortcuts | **CS2 Configs**, **SW2 Configs**, **Plugins Configs** and **Plugins** in a CS2 server's sidebar — [Server Sidebar](Server-Sidebar#cs2-shortcuts) |
-| Server sidebar | A server's pages in three groups, with an **Admin** link for root admins — [Server Sidebar](Server-Sidebar) |
+| CS2 theme | Floating panels on dark navy, with one colour per metric, on every client page and the admin area, and a swappable background — [Theme](Theme) |
+| CS2 file shortcuts | **CS2 configs**, and the configs and plugins of each installed framework: SwiftlyS2, CounterStrikeSharp, MetaMod, ModSharp — [Server Sidebar](Server-Sidebar#shortcuts) |
+| Server sidebar | A server's pages in labelled sections, with an **Admin** link for root admins — [Server Sidebar](Server-Sidebar#sections) |
 | Directory restrictions | A subuser's file manager limited to the directories you choose — [Directory Restrictions](Directory-Restrictions) |
 | Server order | Drag servers into your own order, stored on your account — [Dashboard](Dashboard#server-order) |
-| All servers | Combined CPU, memory and disk above the list, and how many servers run — [Dashboard](Dashboard#all-servers) |
+| Server totals | Running servers, and combined CPU, memory and disk, above the list — [Dashboard](Dashboard#totals) |
 | Power Actions | Start, restart, stop or kill a saved group of servers — [Dashboard](Dashboard#power-actions) |
 | SwiftlyS2 Pre-release | Pre-release updates on or off for a saved group of CS2 servers — [Dashboard](Dashboard#swiftlys2-pre-release) |
 | Auto Mount | A mount attached to every new server whose egg and node it lists — [Mounts](Mounts) |

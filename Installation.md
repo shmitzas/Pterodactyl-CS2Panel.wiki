@@ -83,6 +83,7 @@ backup.
 | Panel settings | `/var/www/pterodactyl/.env` |
 | Panel logs | `/var/www/pterodactyl/storage/logs/` |
 | Background image | `/var/www/pterodactyl/public/cs2/background.webp` |
+| Theme colours | `/var/www/pterodactyl/public/themes/pterodactyl/css/cs2-tokens.css` |
 | Admin theme | `/var/www/pterodactyl/public/themes/pterodactyl/css/cs2-admin.css` |
 | Queue worker | `/etc/systemd/system/pteroq.service` |
 | Wings | `/usr/local/bin/wings`, configured in `/etc/pterodactyl/config.yml` |

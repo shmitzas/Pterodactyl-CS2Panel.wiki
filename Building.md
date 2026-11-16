@@ -64,6 +64,7 @@ resources/scripts/                               React and TypeScript frontend, 
 resources/views/                                 Blade templates for the admin area
 public/                                          Web root
   cs2/background.webp                            Theme background
+  themes/pterodactyl/css/cs2-tokens.css          Theme colours, fonts and sizes, for the client build and the admin area
   themes/pterodactyl/css/cs2-admin.css           Admin theme
 release.sh                                       Builds the release zip
 .github/workflows/                               build.yaml on main, release.yaml on a v* tag

@@ -12,7 +12,7 @@ are covered by upstream's [Troubleshooting](https://docs.pterodactyl.io/v1/panel
 |---------|-------|----------|
 | "Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.2.0"" | PHP older than 8.2 runs the panel | [PHP](Upgrading#php) |
 | `500` on every page after an update | Part of the zip is missing, usually from `vendor/` or `bootstrap/cache/` | Extract the whole zip again |
-| Admin pages fail, and the log shows `filemtime(): stat failed` | `public/themes/pterodactyl/css/cs2-admin.css` is missing | Extract the whole zip again |
+| Admin pages fail, and the log shows `filemtime(): stat failed` | `cs2-tokens.css` or `cs2-admin.css` is missing from `public/themes/pterodactyl/css/` | Extract the whole zip again |
 | `Permission denied` under `storage/` or `bootstrap/cache/` | Files left owned by root after extracting | Run the `chown` from [Panel](Upgrading#panel) |
 | Consoles, uploads and backup downloads fail after upgrading Wings | Wings 1.12.2 or later under a panel older than 1.12.3 | Upgrade the panel — [Upgrading](Upgrading) |
 | The panel looks like stock Pterodactyl | `php artisan p:upgrade` downloaded upstream's panel over it | Extract the release zip again |
@@ -47,8 +47,10 @@ are covered by upstream's [Troubleshooting](https://docs.pterodactyl.io/v1/panel
 | Problem | Cause | Solution |
 |---------|-------|----------|
 | No CS2 shortcuts | The startup command lacks the word `cs2` or `csgo` | Expected on other games |
-| No CS2 shortcuts on a CS2 server | The user has no file permission | Grant one |
-| A shortcut opens an error | The directory doesn't exist, as before SwiftlyS2 is installed | Install SwiftlyS2, or browse with **Files** |
+| No CS2 shortcuts on a CS2 server | The user lacks the file **read** permission | Grant it |
+| A framework is missing from **Plugin frameworks** | Its folder isn't in `/game/csgo/addons`, or in `/game` for ModSharp | Install it, then reload the page — [Shortcuts](Server-Sidebar#shortcuts) |
+| A restricted subuser sees fewer shortcuts | Shortcuts outside their directories are hidden | Expected — [Restricted subusers](Server-Sidebar#restricted-subusers) |
+| A shortcut opens an error | Its directory doesn't exist yet, as `configs/plugins` before a plugin writes its config | Expected until it exists. Browse from the framework's link under **Plugin frameworks** |
 
 ---
 
@@ -68,3 +70,4 @@ are covered by upstream's [Troubleshooting](https://docs.pterodactyl.io/v1/panel
 |---------|-------|----------|
 | A new background doesn't show | The browser cached the old one | Hard refresh |
 | The background went back to the default | A release zip replaced `public/cs2/background.webp` | Copy yours back after each update |
+| Headings and text in a plain system font | The browser can't reach Fontshare or Google Fonts | Expected where they are blocked — [Fonts](Theme#fonts) |

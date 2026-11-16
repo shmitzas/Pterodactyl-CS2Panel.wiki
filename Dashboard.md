@@ -1,8 +1,7 @@
 # Dashboard
 
-The dashboard lists your servers in your own order, under an **All servers** strip of combined usage, with two saved
-groups for acting on many servers at once. Order and groups are stored on your account, so they follow you to any
-browser.
+The dashboard lists your servers in your own order, below two saved groups for acting on many servers at once and four
+cards that add up their usage. Order and groups are stored on your account, so they follow you to any browser.
 
 ---
 
@@ -16,15 +15,17 @@ Drag a server by the grip on its left. Dropping outside the list, or pressing **
 
 ---
 
-## All servers
+## Totals
 
-With two or more servers on the page, a strip above them adds them up.
+With two or more servers on the page, four cards above the list add them up.
 
-| Part | Shows |
+| Card | Shows |
 |---|---|
-| **Total CPU**, **Total memory**, **Total disk** | Combined usage against combined limits. One unlimited server makes the limit `∞` |
-| Meters | Red from 90% |
-| **N/M running** | Running servers out of those listed |
+| **Running** | Running servers out of those listed, and how many are starting, stopping, offline or unavailable |
+| **CPU**, **Memory**, **Disk** | Combined usage, with the combined limit under the name. One unlimited server shows **No limit** |
+
+The **CPU**, **Memory** and **Disk** meters, here and on each server's row, turn amber from 75% of the limit and red
+from 90%.
 
 ---
 
@@ -50,7 +51,7 @@ A saved group of CS2 servers whose `PRERELEASE` variable you set together: **Ena
 - The group offers only servers whose egg has a `PRERELEASE` variable users may edit, as
   [CS2-Ptero-Egg](https://github.com/shmitzas/CS2-Ptero-Egg)'s **Allow Prerelease Updates** is.
 - Changing it needs the **Startup** update permission on each server.
-- The picker shows each server's current value, **On** or **Off**; the group's summary counts how many are enabled.
+- The card and the picker show each server's current value, **On** or **Off**, and the card counts how many are enabled.
 
 ---
 
