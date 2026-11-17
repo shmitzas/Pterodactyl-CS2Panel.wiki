@@ -61,6 +61,7 @@ are covered by upstream's [Troubleshooting](https://docs.pterodactyl.io/v1/panel
 | A new server didn't get an **Auto Mount** mount | The mount doesn't list the server's egg or node | List both on the mount's page — [Mounts](Mounts#auto-mount) |
 | An existing server didn't get it | **Auto Mount** applies to servers created afterwards | Attach it under **Admin** → **Servers** → the server → **Mounts** |
 | The mount is attached but missing in the container; Wings logs "skipping custom server mount, not in list of allowed mount points" | Its source isn't inside the node's `allowed_mounts` | Add the source to `allowed_mounts` in `/etc/pterodactyl/config.yml`, then restart Wings |
+| The mount is missing after upgrading Wings; Wings logs "skipping custom server mount" with "is writable by users other than its owner" or "is owned by the user servers run as" | Wings 1.13.4 or later checks every directory above the source | Run `chmod go-w` or `chown root:root` on the directory the log names, then restart Wings |
 
 ---
 

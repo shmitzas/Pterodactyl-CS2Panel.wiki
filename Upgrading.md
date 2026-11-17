@@ -102,6 +102,11 @@ systemctl start wings
 Game servers keep running while Wings is stopped, and consoles reconnect by themselves. Name a 1.13.x version in the
 URL: upstream's `latest` link follows its newest release, whatever its version.
 
+Wings 1.13.4 and later skip a mount when a directory above its source is writable by its group or other users, or is
+owned by the user servers run as. Running servers keep the mount until they restart. Check the parents of each mount
+source first, for example `stat -c '%A %U %n' / /srv` for `/srv/cs2-shared`, and fix any that fail with `chmod go-w` or
+`chown root:root`.
+
 ---
 
 ## Verify
@@ -112,6 +117,7 @@ URL: upstream's `latest` link follows its newest release, whatever its version.
 | A server's console | Live output |
 | Upload a file, download a file, download a backup | Each works |
 | `wings version` on each node | Reports `1.13.5` |
+| Wings' log since its restart | No "skipping custom server mount" lines |
 | `systemctl status pteroq` | `active (running)` |
 
 ---

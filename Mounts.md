@@ -17,4 +17,6 @@ page.
 | Created before Auto Mount was switched on | No. Attach it under **Admin** → **Servers** → the server → **Mounts** |
 
 - Wings mounts it only when its source is inside the node's `allowed_mounts` in `/etc/pterodactyl/config.yml`.
+- Wings skips it when a directory above its source is writable by its group or other users, or is owned by the user
+  servers run as.
 - Switching Auto Mount off later leaves the mount on the servers that already have it.
